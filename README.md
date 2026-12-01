@@ -7,10 +7,30 @@ side-by-side comparison table, and an FAQ.
 
 **Look & feel:** Academic Burgundy & Cream theme with a modern **serif** pairing
 (**Fraunces** for headings + **Newsreader** for body), a custom gold "official
-seal" brand emblem, and scroll-reveal animations.
+seal" brand emblem, and light scroll-reveal animations (disabled automatically on
+low-end devices).
 
 Built with **React + Vite + Tailwind CSS**. No backend — deploy the `dist/`
 folder anywhere static (Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3…).
+
+## Performance & SEO (how it works)
+
+- **Pre-rendered at build time.** `npm run build` runs `vite build` and then
+  `scripts/prerender.mjs`, which renders the whole React app to plain static HTML
+  and inlines the CSS + JS. The browser ships **no React** — only a ~1 KB script
+  (`src/enhance.js`) for the mobile menu, sticky header and scroll effects. Search
+  engines read all the content without executing JavaScript.
+- **Low-end devices:** blur filters and infinite animations were removed; scroll
+  effects switch off when the device has ≤4 cores / ≤4 GB RAM, Save-Data or
+  reduced-motion is on. Below-the-fold sections use `content-visibility: auto`.
+- **Self-hosted, subsetted serif fonts** (`public/fonts`) — no Google Fonts requests.
+- **Logos are 128 px WebP** (`public/logos`, ~2–6 KB each).
+- **SEO:** title/description/canonical/Open Graph/Twitter tags and JSON-LD
+  (Organization, WebSite, CollectionPage, ItemList of the 10 centers, FAQPage) are
+  generated from the same data as the page in `src/seo-head.js`. `robots.txt` and
+  `sitemap.xml` (fresh `lastmod` every build) live in `public/`. Cache + security
+  headers are in `vercel.json`.
+- Edit the page title / meta description in `seo` inside `src/data/site.js`.
 
 ## Run it locally
 
@@ -29,12 +49,18 @@ Then open the URL printed in the terminal (dev defaults to http://localhost:5173
 src/
   data/
     centers.js     # the 10 review centers + scores, descriptions, brand colors
-    site.js        # site copy, the score sub-metric labels, FAQ
-  components/       # Navbar, Hero (podium), SpotlightOne (#1), CenterCard,
-                    # RankingList, ComparisonTable, FAQ, CTABand, Footer,
-                    # Logo, ScoreBar, CountUp, Reveal, SectionHeading
+    site.js        # site copy, SEO title/description, score sub-metric labels, FAQ
+  components/       # Navbar, Hero, SpotlightOne (#1), RankingList + CenterCard,
+                    # Categories, ComparisonTable, Guide, FAQ, CTABand, Footer,
+                    # Logo, ScoreBar, Reveal, SectionHeading (all pure markup)
   App.jsx           # page composition
-  index.css         # Tailwind layers + design tokens / animations
+  entry-server.jsx  # build-time render entry (used by scripts/prerender.mjs)
+  seo-head.js       # meta tags + JSON-LD generated from the data files
+  enhance.js        # the only client-side JS (menu, sticky header, reveals)
+  main.jsx          # dev-server entry only
+  index.css         # Tailwind layers, self-hosted @font-face, effect utilities
+scripts/prerender.mjs # static HTML generation + sitemap
+vercel.json         # caching + security headers
 tailwind.config.js  # colors (burgundy + gold + cream), fonts (Fraunces / Newsreader, serif)
 ```
 
@@ -47,21 +73,20 @@ tailwind.config.js  # colors (burgundy + gold + cream), fonts (Fraunces / Newsre
   `rank: 1` (NCLEX Amplified) first.
 - **Rename the score sub-metrics:** edit `criteria` in `src/data/site.js`.
 - **Change the FAQ:** edit `faqs` in `src/data/site.js`.
-- **Change the brand emblem:** edit `src/components/Brand.jsx` (and
-  `public/favicon.svg` to match).
+- **Change the brand emblem:** edit `public/logo.svg` and `public/favicon.svg`.
 
 ## Using real logo images instead of the monograms
 
 Each center currently shows a clean gradient **monogram** built from its initials
 and brand colors (`<Logo />`). To use an official logo image instead:
 
-1. Drop the image into `public/logos/` (e.g. `public/logos/amplified.png`).
-2. Add `logo: '/logos/amplified.png'` to that center in `src/data/centers.js`.
+1. Resize it to a square **128×128 WebP** (keeps the page fast on slow phones) and
+   drop it into `public/logos/` with a simple lowercase name, e.g.
+   `public/logos/amplified.webp`.
+2. Add `logo: '/logos/amplified.webp'` to that center in `src/data/centers.js`.
 
-If the filename contains spaces, URL-encode them — a space becomes `%20`
-(e.g. `St. Louis Review.jpg` → `'/logos/St.%20Louis%20Review.jpg'`). Logos are
-shown with `object-cover`, so they fill the tile and the rounded corners crop
-them; use roughly square images for the cleanest result.
+Logos are shown with `object-cover`, so they fill the tile and the rounded corners
+crop them; use roughly square images for the cleanest result.
 
 `<Logo />` will automatically render the image when `logo` is present (all ten
 centers are already wired up).

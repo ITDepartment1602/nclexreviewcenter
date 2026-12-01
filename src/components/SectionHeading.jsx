@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 
-export default function SectionHeading({ eyebrow, title, sub, center = false }) {
+export default function SectionHeading({ eyebrow, title, sub, center = false, id }) {
   return (
     <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       {eyebrow && (
@@ -9,7 +9,12 @@ export default function SectionHeading({ eyebrow, title, sub, center = false }) 
           {eyebrow}
         </Reveal>
       )}
-      <Reveal as="h2" delay={1} className="font-display text-3xl font-semibold leading-tight tracking-tight text-ink text-balance sm:text-[40px]">
+      <Reveal
+        as="h2"
+        id={id}
+        delay={1}
+        className="font-display text-3xl font-semibold leading-tight tracking-tight text-ink text-balance sm:text-[40px]"
+      >
         {title}
       </Reveal>
       {sub && (

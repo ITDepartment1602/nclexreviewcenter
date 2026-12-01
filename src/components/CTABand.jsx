@@ -5,15 +5,15 @@ import Reveal from './Reveal'
 export default function CTABand() {
   const top = centers[0]
   return (
-    <section className="container-rail py-8 sm:py-12">
+    <section aria-labelledby="cta-title" className="cv container-rail py-8 sm:py-12">
       <Reveal className="relative overflow-hidden rounded-[28px] border border-gold-300/50 bg-gradient-to-br from-paper to-brand-50 p-8 text-center shadow-card sm:p-12">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-brand-200/40 blur-3xl" />
+        <div className="glow pointer-events-none absolute -right-24 -top-24 h-72 w-72 [--glow:rgba(236,215,155,0.55)]" />
+        <div className="glow pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 [--glow:rgba(233,174,184,0.5)]" />
 
         <span className="relative inline-flex items-center gap-2 rounded-full bg-gold-300/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-600 ring-1 ring-gold-300/50">
           <Crown className="h-3.5 w-3.5" /> Our #1 rated center
         </span>
-        <h2 className="relative mx-auto mt-5 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-ink text-balance sm:text-[40px]">
+        <h2 id="cta-title" className="relative mx-auto mt-5 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-ink text-balance sm:text-[40px]">
           Give yourself the best shot at passing the NCLEX
         </h2>
         <p className="relative mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-muted">

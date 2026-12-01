@@ -1,18 +1,16 @@
 import { ArrowRight, ArrowUpRight, Check, Star, Trophy } from 'lucide-react'
 import { site } from '../data/site'
 import { centers } from '../data/centers'
-import CountUp from './CountUp'
 import Logo from './Logo'
-import Reveal from './Reveal'
 import FacebookButton from './FacebookButton'
 
 function FeaturedCard({ center }) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-gold-300 bg-panel p-6 shadow-gold">
       {/* corner glow */}
-      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gold-200/50 blur-3xl" />
+      <div className="glow pointer-events-none absolute -right-20 -top-20 h-60 w-60 [--glow:rgba(236,215,155,0.65)]" />
       {/* shine sweep */}
-      <span className="pointer-events-none absolute -left-1/4 top-0 h-full w-1/4 bg-white/40 animate-shine" />
+      <span className="shine pointer-events-none absolute -left-1/4 top-0 h-full w-1/4 bg-white/40" />
 
       <div className="relative mb-4 flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-gold-200">
@@ -27,10 +25,10 @@ function FeaturedCard({ center }) {
 
       <div className="relative flex items-center gap-4">
         <div className="rounded-2xl ring-2 ring-gold-300 ring-offset-2 ring-offset-panel">
-          <Logo center={center} size={64} rounded={16} />
+          <Logo center={center} size={64} rounded={16} priority />
         </div>
         <div className="min-w-0">
-          <h3 className="font-display text-[22px] font-bold leading-tight text-ink">{center.short}</h3>
+          <p className="font-display text-[22px] font-bold leading-tight text-ink">{center.short}</p>
           <p className="text-[12.5px] text-muted">{center.location}</p>
         </div>
       </div>
@@ -86,7 +84,7 @@ function MiniCard({ center }) {
     >
       <div className="flex items-center justify-between">
         <span className="font-display text-lg font-bold text-muted">#{center.rank}</span>
-        <Logo center={center} size={38} rounded={11} />
+        <Logo center={center} size={38} rounded={11} priority />
       </div>
       <p className="mt-2.5 line-clamp-1 font-display text-[14px] font-bold text-ink">{center.short}</p>
       <div className="mt-1.5 flex items-center justify-between">
@@ -103,62 +101,69 @@ function MiniCard({ center }) {
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
-      {/* backdrop with moving gold lights */}
+      {/* static backdrop (radial gradients — no blur filters, no animation) */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-grid-faint [background-size:46px_46px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]" />
-        <div className="absolute left-[15%] top-8 h-80 w-80 rounded-full bg-gold-300/45 blur-[120px] animate-drift-1" />
-        <div className="absolute right-[8%] top-44 h-72 w-72 rounded-full bg-gold-200/55 blur-[110px] animate-drift-2" />
-        <div className="absolute left-[55%] top-[-4rem] h-72 w-72 rounded-full bg-gold-400/30 blur-[120px] animate-drift-3" />
-        <div className="absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-brand-200/30 blur-[130px]" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(36rem 20rem at 18% 8%, rgba(221,188,96,0.34), transparent 70%), radial-gradient(30rem 18rem at 88% 28%, rgba(236,215,155,0.42), transparent 70%), radial-gradient(40rem 24rem at 52% -6%, rgba(233,174,184,0.32), transparent 72%)',
+          }}
+        />
       </div>
 
       <div className="container-rail grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Copy */}
         <div>
-          <Reveal className="eyebrow mb-5">
+          <div className="eyebrow mb-5">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
             {site.edition} · Updated {site.lastUpdated}
-          </Reveal>
+          </div>
 
-          <Reveal as="h1" delay={1} className="font-display text-[2.6rem] font-bold leading-[1.04] tracking-tight text-ink text-balance sm:text-6xl">
+          <h1 className="font-display text-[2.6rem] font-bold leading-[1.04] tracking-tight text-ink text-balance sm:text-6xl">
             The Top 10 <span className="text-brand-700">NCLEX</span> Review Centers in the Philippines
-          </Reveal>
+          </h1>
 
-          <Reveal as="p" delay={2} className="mt-5 max-w-xl text-[18px] leading-relaxed text-muted">
-            Your definitive guide to the country’s best NCLEX review centers —
-            ranked by passing results, teaching quality, and real student outcomes.
-          </Reveal>
+          <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-muted">
+            Your definitive guide to the best NCLEX review centers in the Philippines —
+            ranked by passing results, teaching quality, and real student outcomes. See
+            which online and on-site NCLEX review program is right for you.
+          </p>
 
-          <Reveal delay={2} className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <a href="#spotlight" className="btn-gold">
               See the #1 pick <ArrowRight className="h-4 w-4" />
             </a>
             <a href="#rankings" className="btn-ghost">
               View full ranking
             </a>
-          </Reveal>
+          </div>
 
-          <Reveal delay={3} className="mt-6 flex items-center gap-2.5 text-[13.5px] text-muted">
-            <span className="flex">
+          <div className="mt-6 flex items-center gap-2.5 text-[13.5px] text-muted">
+            <span className="flex" aria-hidden="true">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-gold-400 text-gold-400" />
               ))}
             </span>
             Trusted by thousands of aspiring Filipino nurses
-          </Reveal>
+          </div>
 
-          <Reveal delay={3} className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-6">
-            <Stat value={<CountUp to={site.centersReviewed} />} label="centers reviewed" />
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-6">
+            <Stat value={site.centersReviewed} label="centers reviewed" />
             <Divider />
-            <Stat value={<CountUp to={10} />} label="in the ranking" />
+            <Stat value={10} label="in the ranking" />
             <Divider />
-            <Stat value={<CountUp to={94.7} decimals={1} suffix="%" />} label="top pass rate" />
-          </Reveal>
+            <Stat value="94.7%" label="top pass rate" />
+          </div>
         </div>
 
         {/* Featured #1 spotlight + runners-up */}
-        <Reveal delay={2} className="relative">
-          <div className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.2rem] bg-gradient-to-br from-gold-200/40 via-transparent to-brand-200/30 blur-2xl" />
+        <div className="relative">
+          <div
+            className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.2rem]"
+            style={{ backgroundImage: 'radial-gradient(60% 55% at 30% 20%, rgba(236,215,155,0.45), transparent 75%), radial-gradient(55% 50% at 80% 85%, rgba(233,174,184,0.35), transparent 75%)' }}
+          />
 
           <div className="mb-4 flex items-center justify-between">
             <p className="flex items-center gap-2 font-display text-lg font-bold text-ink">
@@ -173,7 +178,7 @@ export default function Hero() {
             <MiniCard center={centers[1]} />
             <MiniCard center={centers[2]} />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -182,7 +187,7 @@ export default function Hero() {
 function Stat({ value, label }) {
   return (
     <div>
-      <div className="font-display text-3xl font-bold text-ink">{value}</div>
+      <div className="nums font-display text-3xl font-bold text-ink">{value}</div>
       <div className="text-[12px] font-medium uppercase tracking-wide text-muted">{label}</div>
     </div>
   )

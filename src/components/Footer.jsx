@@ -4,36 +4,36 @@ import { centers } from '../data/centers'
 
 const navCols = [
   {
-    title: 'Rankings',
+    title: 'Explore',
     links: [
-      { label: 'Full Top 10', href: '#rankings' },
-      { label: '#1 Pick', href: '#spotlight' },
+      { label: 'Full Top 10 ranking', href: '#rankings' },
+      { label: '#1 NCLEX review center', href: '#spotlight' },
+      { label: 'Best by category', href: '#categories' },
       { label: 'Compare centers', href: '#compare' },
+      { label: 'How to choose', href: '#guide' },
+      { label: 'FAQ', href: '#faq' },
     ],
   },
   {
-    title: 'Explore',
-    links: [
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Back to top', href: '#top' },
-    ],
+    title: 'Top 10 centers',
+    links: centers.map((c) => ({ label: `${c.rank}. ${c.short}`, href: `#${c.id}` })),
   },
 ]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-panel">
+    <footer className="cv border-t border-line bg-panel">
       <div className="container-rail py-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl ring-1 ring-gold-400/30">
-                <img src="/logo.svg" alt={`${site.name} icon`} className="h-full w-full object-cover" />
+                <img src="/logo.svg" alt="" width="40" height="40" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </span>
               <span className="font-display text-[19px] font-bold text-ink">{site.name}</span>
             </div>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">
-              {site.tagline} We rank the country’s leading NCLEX review centers so
+              {site.tagline} We rank the best NCLEX review centers in the Philippines so
               aspiring nurses can choose with clarity and confidence.
             </p>
             <a
@@ -47,10 +47,8 @@ export default function Footer() {
           </div>
 
           {navCols.map((col) => (
-            <div key={col.title}>
-              <h4 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
-                {col.title}
-              </h4>
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">{col.title}</h2>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -60,12 +58,12 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-[13px] text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>© {site.year} {site.name}. All rights reserved.</p>
           <p>
             Ranked #1:{' '}
             <a

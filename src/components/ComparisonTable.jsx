@@ -220,11 +220,12 @@ export default function ComparisonTable() {
   const rest = centers.slice(1)
 
   return (
-    <section id="compare" className="container-rail scroll-mt-20 py-12 sm:py-16">
+    <section id="compare" aria-labelledby="compare-title" className="cv container-rail scroll-mt-20 py-12 sm:py-16">
       <SectionHeading
+        id="compare-title"
         eyebrow="Side by side"
-        title="Compare every center at a glance"
-        sub="The full scorecard for all ten centers, side by side."
+        title="Compare NCLEX review centers in the Philippines"
+        sub="The full scorecard for all ten centers — pass outcomes, faculty, curriculum, support, resources and value, side by side."
       />
 
       {/* mobile / tablet: stacked cards — no sideways scrolling */}
@@ -262,7 +263,7 @@ export default function ComparisonTable() {
               }}
             >
               {/* cast shadow onto the table below — sells the lifted / detached look */}
-              <span className="pointer-events-none absolute inset-x-8 -bottom-4 -z-10 h-7 rounded-[50%] bg-black/25 blur-xl" />
+              <span className="pointer-events-none absolute inset-x-8 -bottom-4 -z-10 h-7 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.3),transparent)]" />
               {/* floating "#1" tab */}
               <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-brand-700 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gold-200 shadow-sm">
                 <Crown className="h-3 w-3" /> #1 Ranked

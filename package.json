@@ -6,7 +6,7 @@
   "description": "Editorial ranking of the top NCLEX review centers in the Philippines",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

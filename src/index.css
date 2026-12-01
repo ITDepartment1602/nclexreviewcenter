@@ -1,12 +1,27 @@
+/* Self-hosted, subsetted variable fonts (serif only) — no third-party requests */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-var.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -75,24 +90,81 @@
   .text-balance {
     text-wrap: balance;
   }
-  /* Reveal-on-scroll: hidden until .is-visible toggled by observer */
+
+  /* Soft glow without filter: blur() — a radial gradient is far cheaper to paint */
+  .glow {
+    background: radial-gradient(closest-side, var(--glow, rgba(221, 188, 96, 0.4)), transparent);
+  }
+
+  /* Skip rendering of off-screen sections until they approach the viewport */
+  .cv {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+  .cv-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
+  }
+
+  /* Bar fill: width is final in the markup; only transform animates (GPU) */
+  .bar-fill {
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rv-hide .bar-fill {
+    transform: scaleX(0);
+  }
+  .ring-fg {
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rv-hide .ring-fg {
+    stroke-dashoffset: var(--ring-c);
+  }
+
+  /* Scroll-reveal — only armed by enhance.js on capable devices, for
+     below-the-fold elements. Without JS everything is simply visible. */
   .reveal {
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.rv-hide {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: translateY(18px);
   }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+
+  /* Header gets its surface once the page scrolls (toggled by enhance.js) */
+  .site-header {
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-  .reveal-delay-3 { transition-delay: 0.24s; }
+  .site-header.is-stuck {
+    background-color: rgba(247, 241, 231, 0.96);
+    border-bottom-color: #e8decb;
+  }
+
+  /* Decorative shine sweep: capable devices only (enhance.js adds .fx) */
+  .shine {
+    display: none;
+  }
+  .fx .shine {
+    display: block;
+    animation: shine 3.2s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    60%, 100% { transform: translateX(520%) skewX(-20deg); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    * { animation: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal.rv-hide { opacity: 1; transform: none; }
+    .fx .shine { display: none; }
+    .bar-fill, .ring-fg, .reveal { transition: none; }
+  }
+}
+
+@layer utilities {
+  html.fx {
+    scroll-behavior: smooth;
   }
 }

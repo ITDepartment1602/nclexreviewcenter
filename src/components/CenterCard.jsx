@@ -25,10 +25,10 @@ export default function CenterCard({ center }) {
       {isTop && (
         <>
           {/* premium glow accents */}
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-300/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 -left-10 h-56 w-56 rounded-full bg-brand-200/25 blur-3xl" />
+          <div className="glow pointer-events-none absolute -right-24 -top-24 h-72 w-72 [--glow:rgba(221,188,96,0.34)]" />
+          <div className="glow pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 [--glow:rgba(233,174,184,0.30)]" />
           {/* shine sweep */}
-          <span className="pointer-events-none absolute -left-1/4 top-0 h-full w-1/4 bg-white/50 animate-shine" />
+          <span className="shine pointer-events-none absolute -left-1/4 top-0 h-full w-1/4 bg-white/50" />
 
           {/* ribbon badge */}
           <div className="absolute right-0 top-0 z-10">
@@ -46,7 +46,7 @@ export default function CenterCard({ center }) {
           <div className="flex w-12 shrink-0 flex-col items-center pt-1">
             {isTop ? (
               <div className="relative grid h-14 w-14 place-items-center">
-                <div className="absolute inset-0 rounded-full bg-gold-300/45 blur-md" />
+                <div className="glow absolute -inset-2 [--glow:rgba(221,188,96,0.6)]" />
                 <span className="relative font-display text-4xl font-bold leading-none text-gold-500 sm:text-5xl">
                   {center.rank}
                 </span>

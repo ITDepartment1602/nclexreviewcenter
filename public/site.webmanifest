@@ -1,0 +1,13 @@
+{
+  "name": "NCLEX Review Center",
+  "short_name": "NCLEX Review Center",
+  "description": "The 2026 ranking of the Top 10 NCLEX review centers in the Philippines.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F1E7",
+  "theme_color": "#5A1626",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

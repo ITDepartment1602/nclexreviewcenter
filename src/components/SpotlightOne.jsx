@@ -10,26 +10,17 @@ import { criteria } from "../data/site";
 import Logo from "./Logo";
 import FacebookButton from "./FacebookButton";
 import Reveal from "./Reveal";
-import { useInView } from "../hooks/useInView";
 
 function ScoreRing({ value }) {
-  const [ref, inView] = useInView({ threshold: 0.4 });
   const r = 52;
   const c = 2 * Math.PI * r;
-  const pct = inView ? value / 100 : 0;
 
   return (
-    <div ref={ref} className="relative grid h-36 w-36 place-items-center">
-      <svg className="h-36 w-36 -rotate-90" viewBox="0 0 120 120">
+    <div className="relative grid h-36 w-36 place-items-center">
+      <svg className="h-36 w-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="9" />
         <circle
-          cx="60"
-          cy="60"
-          r={r}
-          fill="none"
-          stroke="rgba(255,255,255,0.16)"
-          strokeWidth="9"
-        />
-        <circle
+          className="ring-fg"
           cx="60"
           cy="60"
           r={r}
@@ -38,10 +29,8 @@ function ScoreRing({ value }) {
           strokeWidth="9"
           strokeLinecap="round"
           strokeDasharray={c}
-          strokeDashoffset={c - c * pct}
-          style={{
-            transition: "stroke-dashoffset 1.6s cubic-bezier(0.22,1,0.36,1)",
-          }}
+          strokeDashoffset={c - (c * value) / 100}
+          style={{ '--ring-c': c }}
         />
         <defs>
           <linearGradient id="goldgrad" x1="0" y1="0" x2="1" y2="1">
@@ -51,12 +40,8 @@ function ScoreRing({ value }) {
         </defs>
       </svg>
       <div className="absolute text-center">
-        <div className="nums font-display text-3xl font-semibold text-white">
-          {value.toFixed(1)}
-        </div>
-        <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-gold-200">
-          Score
-        </div>
+        <div className="nums font-display text-3xl font-semibold text-white">{value.toFixed(1)}</div>
+        <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-gold-200">Score</div>
       </div>
     </div>
   );
@@ -68,12 +53,13 @@ export default function SpotlightOne() {
   return (
     <section
       id="spotlight"
-      className="container-rail scroll-mt-24 py-12 sm:py-16"
+      aria-labelledby="spotlight-title"
+      className="cv container-rail scroll-mt-24 py-12 sm:py-16"
     >
       <Reveal className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900 p-7 text-paper shadow-lift sm:p-10">
         {/* glow accents */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl" />
+        <div className="glow pointer-events-none absolute -right-28 -top-28 h-96 w-96 [--glow:rgba(221,188,96,0.26)]" />
+        <div className="glow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 [--glow:rgba(177,78,98,0.28)]" />
 
         <div className="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           {/* Left */}
@@ -91,7 +77,7 @@ export default function SpotlightOne() {
                 <Logo center={c} size={64} rounded={16} />
               </div>
               <div>
-                <h2 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
+                <h2 id="spotlight-title" className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   {c.name}
                 </h2>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-brand-100">
@@ -136,7 +122,7 @@ export default function SpotlightOne() {
           </div>
 
           {/* Right — score panel */}
-          <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
+          <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
             <div className="flex items-center justify-between">
               <ScoreRing value={c.score} />
               <div className="text-right">
@@ -172,12 +158,10 @@ export default function SpotlightOne() {
 }
 
 function Bar({ value }) {
-  const [ref, inView] = useInView({ threshold: 0.3 });
   return (
     <div
-      ref={ref}
-      className="h-full rounded-full bg-gradient-to-r from-gold-200 to-gold-400 transition-[width] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      style={{ width: inView ? `${value}%` : "0%" }}
+      className="bar-fill h-full rounded-full bg-gradient-to-r from-gold-200 to-gold-400"
+      style={{ width: value + "%" }}
     />
   );
 }
